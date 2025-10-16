@@ -71,7 +71,7 @@ def login_view(request):
                     request.session['pre_2fa_user_pk'] = user.pk
                     return redirect('verify_2fa')
                 else:
-                    login(request, user)
+                    login(request, user, backend='django.contrib.auth.backends.ModelBackend')
                     messages.success(request, f'Welcome back, {user.username}!')
                     return redirect('dashboard')
             else:
@@ -109,7 +109,7 @@ def verify_2fa_view(request):
             totp = pyotp.TOTP(user.otp_secret)
             
             if totp.verify(token, valid_window=1):
-                login(request, user)
+                login(request, user, backend='django.contrib.auth.backends.ModelBackend')
                 del request.session['pre_2fa_user_pk']
                 messages.success(request, f'Welcome back, {user.username}!')
                 return redirect('dashboard')

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Automation Dashboard - Security System{% endblock %}
+{% block title %}Automation Dashboard - MIDTERM PROJECT{% endblock %}
 
 {% block page_title %}Automation Dashboard{% endblock %}
 
@@ -75,13 +75,15 @@
                         </div>
                     </div>
                     <div class="flex items-center space-x-2">
-                        <a href="{% url 'toggle_recipient' 'email' recipient.id %}" 
+                        <a href="{% url 'toggle_recipient' 'email' recipient.id %}"
                            class="{% if recipient.is_active %}bg-green-100 text-green-700{% else %}bg-gray-100 text-gray-700{% endif %} px-3 py-1 rounded-full text-sm hover:opacity-80 transition-opacity">
                             {% if recipient.is_active %}Active{% else %}Inactive{% endif %}
                         </a>
-                        <a href="{% url 'delete_recipient' 'email' recipient.id %}" 
+                        <a href="{% url 'delete_recipient' 'email' recipient.id %}"
                            onclick="return confirm('Delete this recipient?')"
-                           class="text-red-600 hover:text-red-700">
+                           class="text-red-600 hover:text-red-700"
+                           title="Delete recipient"
+                           aria-label="Delete recipient">
                             <i class="fas fa-trash"></i>
                         </a>
                     </div>
@@ -127,7 +129,7 @@
     <div class="bg-white rounded-xl shadow-xl p-6 max-w-lg w-full mx-4">
         <div class="flex justify-between items-center mb-4">
             <h3 class="text-xl font-bold text-gray-800">Random Joke</h3>
-            <button onclick="closeJokeModal()" class="text-gray-500 hover:text-gray-700">
+            <button onclick="closeJokeModal()" class="text-gray-500 hover:text-gray-700" aria-label="Close joke modal">
                 <i class="fas fa-times"></i>
             </button>
         </div>

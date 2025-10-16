@@ -34,7 +34,8 @@ def process_cipher(request):
     """API endpoint to process cipher encryption/decryption"""
     if request.method == 'POST':
         try:
-            data = json.loads(request.body)
+            # Use request.data instead of json.loads(request.body) with @api_view
+            data = request.data
             text = data.get('text', '')
             cipher_type = data.get('cipher_type', 'caesar')
             mode = data.get('mode', 'encrypt')

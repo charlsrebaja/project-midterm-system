@@ -25,6 +25,7 @@ urlpatterns = [
     path('', homepage_view, name='home'),
     path('dashboard/', dashboard_view, name='dashboard'),
     path('auth/', include('auth_app.urls')),
+    path('accounts/', include('allauth.urls')),  # Allauth URLs for social authentication
     path('ciphers/', include('ciphers.urls')),
     path('jokes/', include('jokes.urls')),
     path('automation/', include('automation.urls')),

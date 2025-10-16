@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Security System{% endblock %}</title>
+    <title>{% block title %}MIDTERM PROJECT{% endblock %}</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -51,6 +51,7 @@
         /* Glass morphism effect */
         .glass {
             background: rgba(255, 255, 255, 0.95);
+            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.18);
         }
@@ -81,16 +82,22 @@
             <div class="p-6 border-b border-purple-700">
                 <h1 class="text-2xl font-bold flex items-center">
                     <i class="fas fa-shield-alt mr-3 text-purple-400"></i>
-                    Security System
+                    MIDTERM PROJECT
                 </h1>
             </div>
             
             <!-- User Info -->
             <div class="p-4 border-b border-purple-700">
                 <div class="flex items-center">
-                    <div class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center">
-                        <i class="fas fa-user"></i>
-                    </div>
+                    {% load socialaccount %}
+                    {% get_social_accounts user as accounts %}
+                    {% if accounts.google %}
+                        <img src="{{ accounts.google.0.get_avatar_url }}" alt="{{ user.username }}" class="w-10 h-10 rounded-full object-cover border-2 border-purple-400">
+                    {% else %}
+                        <div class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    {% endif %}
                     <div class="ml-3">
                         <p class="font-semibold">{{ user.username }}</p>
                         <p class="text-xs text-gray-400">
@@ -152,7 +159,7 @@
             <!-- Top Bar -->
             <header class="bg-white shadow-sm border-b border-gray-200">
                 <div class="flex items-center justify-between p-4">
-                    <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden">
+                    <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden" aria-label="Toggle sidebar">
                         <i class="fas fa-bars text-gray-600 text-xl"></i>
                     </button>
                     <h2 class="text-xl font-semibold text-gray-800">{% block page_title %}Dashboard{% endblock %}</h2>
@@ -213,6 +220,20 @@
         
         updateTime();
         setInterval(updateTime, 1000);
+        
+        // Auto-hide success messages after 2 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            const messages = document.querySelectorAll('.slide-in');
+            messages.forEach(function(message) {
+                setTimeout(function() {
+                    message.style.transition = 'opacity 0.5s ease-out';
+                    message.style.opacity = '0';
+                    setTimeout(function() {
+                        message.remove();
+                    }, 500);
+                }, 2000);
+            });
+        });
     </script>
     
     {% block extra_js %}{% endblock %}
